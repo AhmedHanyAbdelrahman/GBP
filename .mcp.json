@@ -3,16 +3,12 @@
     "gbp": {
       "type": "stdio",
       "command": "node",
-      "args": [
-        "./runtime/gbp-bridge.js"
-      ]
+      "args": ["./runtime/gbp-bridge.js"]
     },
-    "crm": {
+    "assets": {
       "type": "stdio",
       "command": "node",
-      "args": [
-        "./runtime/crm-bridge.js"
-      ]
+      "args": ["./runtime/assets-bridge.js"]
     }
   }
 }

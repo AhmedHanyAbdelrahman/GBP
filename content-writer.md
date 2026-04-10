@@ -1,3 +1,0 @@
-{
-  "agent": "gbp-orchestrator"
-}

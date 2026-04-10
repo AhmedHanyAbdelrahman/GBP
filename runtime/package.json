@@ -1,0 +1,24 @@
+{
+  "name": "gbp-runtime",
+  "version": "0.1.0",
+  "description": "GBP Agency Agent runtime service — queue, approvals, dispatch, and MCP bridges",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node index.js",
+    "dev": "ts-node src/index.ts",
+    "bridge:gbp": "node gbp-bridge.js",
+    "bridge:assets": "node assets-bridge.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}
