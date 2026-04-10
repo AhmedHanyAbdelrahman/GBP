@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before any write or shell-based publish step, confirm whether the task changes a protected field or requires approval. If approval is missing, block the action and explain why."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before finishing, confirm that any approved write updated the audit log and client state."
+          }
+        ]
+      }
+    ]
+  }
+}

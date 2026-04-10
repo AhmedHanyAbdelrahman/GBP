@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "gbp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./runtime/gbp-bridge.js"
+      ]
+    },
+    "crm": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./runtime/crm-bridge.js"
+      ]
+    }
+  }
+}

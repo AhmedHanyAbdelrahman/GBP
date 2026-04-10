@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GBP Agency Agent Diagram Viewer</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    window.renderDiagram = async () => {
+      const src = document.getElementById('src').value;
+      const out = document.getElementById('out');
+      out.innerHTML = '<pre>Rendering...</pre>';
+      try {
+        const { svg } = await mermaid.render('diagram1', src);
+        out.innerHTML = svg;
+      } catch (e) {
+        out.innerHTML = '<pre>' + String(e) + '</pre>';
+      }
+    };
+    window.onload = () => {
+      document.getElementById('src').value = `flowchart TD
+    A[Client Onboarding] --> B[Collect business facts]
+    B --> C{Has Google Account?}
+    C -- Yes --> D[Owner signs in]
+    C -- No --> E[Owner creates account]
+    D --> F[Owner adds agency as manager]`;
+      window.renderDiagram();
+    };
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    textarea { width: 100%; height: 260px; font-family: monospace; }
+    button { padding: 10px 14px; margin: 12px 0; }
+    #out { border: 1px solid #ddd; padding: 16px; border-radius: 8px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>GBP Agency Agent Diagram Viewer</h1>
+  <p>Paste Mermaid code below, then click Render.</p>
+  <textarea id="src"></textarea>
+  <br />
+  <button onclick="renderDiagram()">Render</button>
+  <div id="out"></div>
+</body>
+</html>
